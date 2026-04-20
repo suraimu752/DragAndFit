@@ -1,0 +1,210 @@
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0f17;
+  color: #e7eefc;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans JP",
+    "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  user-select: none;
+}
+
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* HTMLオーバーレイUI（最小限） */
+#ui-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.daf-window,
+.daf-contextmenu,
+.daf-tooltip,
+.daf-modal-overlay {
+  pointer-events: auto;
+}
+
+.daf-window {
+  position: fixed;
+  border: 1px solid rgba(231, 238, 252, 0.18);
+  background: rgba(12, 16, 26, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.daf-window-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 10px 12px;
+  background: rgba(231, 238, 252, 0.06);
+  border-bottom: 1px solid rgba(231, 238, 252, 0.12);
+  cursor: grab;
+}
+
+.daf-window-title {
+  font-size: 13px;
+  font-weight: 650;
+  color: rgba(231, 238, 252, 0.9);
+}
+
+.daf-window-close {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(231, 238, 252, 0.85);
+  font-size: 18px;
+  line-height: 18px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.daf-window-close:hover {
+  background: rgba(231, 238, 252, 0.08);
+}
+
+.daf-window-body {
+  height: calc(100% - 44px);
+  overflow: auto;
+}
+
+.daf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.daf-table th,
+.daf-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(231, 238, 252, 0.08);
+  color: rgba(231, 238, 252, 0.88);
+}
+.daf-table thead th {
+  position: sticky;
+  top: 0;
+  background: rgba(16, 24, 40, 0.92);
+  backdrop-filter: blur(8px);
+  font-weight: 650;
+}
+.daf-table .right {
+  text-align: right;
+  color: rgba(231, 238, 252, 0.78);
+}
+
+.daf-contextmenu {
+  position: fixed;
+  min-width: 220px;
+  padding: 6px;
+  background: rgba(10, 12, 18, 0.96);
+  border: 1px solid rgba(231, 238, 252, 0.16);
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.daf-menuitem {
+  width: 100%;
+  display: block;
+  appearance: none;
+  border: 0;
+  text-align: left;
+  background: transparent;
+  color: rgba(231, 238, 252, 0.9);
+  padding: 10px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.daf-menuitem:hover {
+  background: rgba(231, 238, 252, 0.08);
+}
+
+.daf-modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.daf-modal {
+  width: 420px;
+  max-width: calc(100vw - 40px);
+  background: rgba(12, 16, 26, 0.96);
+  border: 1px solid rgba(231, 238, 252, 0.16);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.65);
+}
+
+.daf-modal-title {
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 10px;
+  color: rgba(231, 238, 252, 0.9);
+}
+
+.daf-modal-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(231, 238, 252, 0.18);
+  background: rgba(16, 24, 40, 0.75);
+  color: rgba(231, 238, 252, 0.95);
+  outline: none;
+}
+.daf-modal-input:focus {
+  border-color: rgba(122, 169, 255, 0.75);
+}
+
+.daf-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.daf-btn {
+  appearance: none;
+  border: 1px solid rgba(231, 238, 252, 0.16);
+  background: rgba(231, 238, 252, 0.06);
+  color: rgba(231, 238, 252, 0.9);
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.daf-btn:hover {
+  background: rgba(231, 238, 252, 0.1);
+}
+.daf-btn.primary {
+  border-color: rgba(122, 169, 255, 0.35);
+  background: rgba(122, 169, 255, 0.18);
+}
+
+.daf-tooltip {
+  position: fixed;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(231, 238, 252, 0.16);
+  background: rgba(10, 12, 18, 0.95);
+  color: rgba(231, 238, 252, 0.92);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  font-size: 12px;
+  line-height: 1.4;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+}
+

@@ -1,0 +1,14 @@
+{
+  "name": "dragandfit",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json -w"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}
+
